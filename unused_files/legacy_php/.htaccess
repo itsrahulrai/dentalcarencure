@@ -1,0 +1,30 @@
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Force HTTPS + Remove WWW
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.dentalcarencure\.com$ [NC]
+RewriteRule ^ https://dentalcarencure.com%{REQUEST_URI} [R=301,L,NE]
+
+# 2. Redirect index.php, index.html and /index to Homepage
+RewriteRule ^index(?:\.php|\.html)?/?$ https://dentalcarencure.com/ [R=301,L,NC]
+
+# 3. Redirect all .html URLs directly to Clean URLs
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html(?:[\s?]) [NC]
+RewriteRule ^(.+)\.html$ https://dentalcarencure.com/$1 [R=301,L,NE]
+
+# 4. Redirect all .php URLs directly to Clean URLs
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[\s?]) [NC]
+RewriteRule ^(.+)\.php$ https://dentalcarencure.com/$1 [R=301,L,NE]
+
+# 5. Internally Load PHP Files Without Extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+
+</IfModule>
+
+# Default Homepage
+DirectoryIndex index.php index.html
